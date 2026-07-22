@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil - Jokko</title>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+
+<div class="topbar-mobile" id="topbarMobile"></div>
+
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-col">
+    <h1 class="page-title">Accueil</h1>
+
+    <div class="stories-row" id="storiesRow"></div>
+
+    <div class="card composer" onclick="openModal('composeModal')">
+      <span id="composerAvatar"></span>
+      <div class="composer-input" id="composerPlaceholder">Quoi de neuf ?</div>
+    </div>
+
+    <div id="postsList"></div>
+  </main>
+
+  <aside class="right-panel" id="rightPanel"></aside>
+</div>
+
+<nav class="tabbar-mobile" id="tabbarMobile"></nav>
+
+<!-- Modal de publication -->
+<div class="modal-overlay" id="composeModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Créer une publication</h3>
+      <button class="modal-close" onclick="closeModal('composeModal')">✕</button>
+    </div>
+    <div style="display:flex; gap:12px; align-items:flex-start;">
+      <span id="composeModalAvatar"></span>
+      <textarea id="postContent" placeholder="Quoi de neuf ?" style="flex:1; border:none; background:var(--surface); border-radius:var(--radius-md); padding:12px 14px; font-size:0.95rem; min-height:100px; font-family:inherit;"></textarea>
+    </div>
+    <div id="composePreview" style="display:none; margin-top:12px; border-radius:var(--radius-md); overflow:hidden; max-height:280px; background:#000;">
+      <img id="composePreviewImg" style="width:100%; max-height:280px; object-fit:contain; display:none;">
+      <video id="composePreviewVideo" style="width:100%; max-height:280px; object-fit:contain; display:none;" controls></video>
+      <button type="button" id="removeMediaBtn" class="modal-close" style="position:relative; float:right; margin:6px;">✕</button>
+    </div>
+    <input type="file" id="postMediaInput" accept="image/*,video/*" style="display:none;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:16px;">
+      <button class="btn btn-ghost btn-sm" id="toggleImageBtn">🖼️ Photo / Reel</button>
+      <button class="btn btn-brand" id="publishBtn">Publier</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de partage -->
+<div class="modal-overlay" id="shareModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Partager la publication</h3>
+      <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
+    </div>
+    <textarea id="shareCaption" placeholder="Ajouter une légende (facultatif)..." style="width:100%; border:none; background:var(--surface); border-radius:var(--radius-md); padding:12px 14px; font-size:0.92rem; min-height:70px; font-family:inherit;"></textarea>
+    <div id="sharePreviewBox" style="margin-top:12px; border:1px solid var(--border); border-radius:var(--radius-md); padding:12px;"></div>
+    <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+      <button class="btn btn-brand" id="confirmShareBtn">Partager maintenant</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visionneuse de stories -->
+<div class="modal-overlay story-viewer-overlay" id="storyViewerModal">
+  <div class="story-viewer-box" id="storyViewerBox"></div>
+</div>
+
+<!-- Modal d'ajout de story -->
+<div class="modal-overlay" id="addStoryModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>Ajouter une story</h3>
+      <button class="modal-close" onclick="closeModal('addStoryModal')">✕</button>
+    </div>
+    <div id="storyPreviewBox" style="border-radius:var(--radius-md); overflow:hidden; background:#000; min-height:160px; display:flex; align-items:center; justify-content:center;">
+      <span class="text-faint" style="color:white; font-size:0.85rem;">Choisis une photo ou une vidéo</span>
+    </div>
+    <input type="file" id="storyMediaInput" accept="image/*,video/*" style="display:none;">
+    <div class="field" style="margin-top:14px;">
+      <label for="storyCaption">Légende (facultatif)</label>
+      <input type="text" id="storyCaption" placeholder="Ajouter une légende...">
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-top:12px;">
+      <button class="btn btn-ghost btn-sm" id="chooseStoryMediaBtn"> Choisir un fichier</button>
+      <button class="btn btn-brand" id="publishStoryBtn">Publier la story</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/feed.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amis - Jokko</title>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/friends.css">
+</head>
+<body>
+
+<div class="topbar-mobile" id="topbarMobile"></div>
+
+<div class="app-shell no-right">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-col">
+    <h1 class="page-title">Mon réseau</h1>
+
+    <div class="friends-shell">
+      <div class="card search-card">
+        <div class="search-field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21 L16.6 16.6"/></svg>
+          <input type="text" id="searchInput" placeholder="Rechercher un utilisateur par son nom...">
+        </div>
+        <div id="searchResults" class="results-list"></div>
+      </div>
+
+      <div class="friends-grid">
+        <div class="card friends-card">
+          <h4>Demandes reçues <span class="count-pill" id="requestsCount">0</span></h4>
+          <div id="pendingRequestsList">Chargement...</div>
+        </div>
+
+        <div class="card friends-card">
+          <h4>Mes amis <span class="count-pill" id="friendsCount">0</span></h4>
+          <div id="myFriendsList">Chargement...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="tabbar-mobile" id="tabbarMobile"></nav>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/friends.js"></script>
+</body>
+</html>

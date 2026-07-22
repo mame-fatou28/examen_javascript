@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Messages - Jokko</title>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/components.css">
+<link rel="stylesheet" href="/css/messages.css">
+</head>
+<body>
+
+<div class="topbar-mobile" id="topbarMobile"></div>
+
+<div class="app-shell no-right">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main-col" style="padding-bottom:20px;">
+    <h1 class="page-title" style="margin-bottom:16px;">Messages</h1>
+    <div class="messages-shell" id="messagesShell">
+      <div class="conv-list">
+        <div class="conv-list-head"><strong>Conversations</strong></div>
+        <div id="convList">Chargement de vos amis...</div>
+      </div>
+      <div class="chat-panel" id="chatPanel">
+        <div class="empty-chat">
+          <span style="font-size:2rem;">💬</span>
+          <div id="chatHeaderPlaceholder">Sélectionne un ami pour démarrer une discussion</div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<nav class="tabbar-mobile" id="tabbarMobile"></nav>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>
